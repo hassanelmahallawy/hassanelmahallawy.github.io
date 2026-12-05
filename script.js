@@ -1,36 +1,46 @@
-/* ---------------- window icons ---------------- */
+/* ---------------- consistent vector icons (no emoji clutter) ---------------- */
 const glyphs = {
   mycomputer:
-    '<svg class="tico" viewBox="0 0 40 40"><rect x="4" y="6" width="32" height="22" rx="2" fill="#c9d6e8" stroke="#3c5e91"/><rect x="7" y="9" width="26" height="15" fill="#4f9be8"/></svg>',
+    '<svg class="tico" viewBox="0 0 40 40"><rect x="4" y="6" width="32" height="22" rx="2" fill="#c9d6e8" stroke="#2c4e80" stroke-width="1.5"/><rect x="7" y="9" width="26" height="15" fill="#4f9be8"/><path d="M7 19 Q20 15 33 19 L33 24 L7 24 Z" fill="#62ad38"/></svg>',
   about:
-    '<svg class="tico" viewBox="0 0 40 40"><path d="M7 4 H26 L32 10 V35 H7 Z" fill="#fffef2" stroke="#9ea6b8"/></svg>',
+    '<svg class="tico" viewBox="0 0 40 40"><path d="M7 4 H26 L32 10 V35 H7 Z" fill="#fffef4" stroke="#8592a6" stroke-width="1.5"/><rect x="11" y="14" width="16" height="2.2" fill="#2a63d1"/><rect x="11" y="20" width="14" height="2" fill="#8a96a8"/></svg>',
   experience:
-    '<svg class="tico" viewBox="0 0 40 40"><rect x="7" y="5" width="26" height="30" rx="2" fill="#fff" stroke="#3b6cb7"/><rect x="7" y="5" width="26" height="7" fill="#2a63d1"/></svg>',
+    '<svg class="tico" viewBox="0 0 40 40"><rect x="7" y="5" width="26" height="30" rx="2" fill="#fff" stroke="#2d5aa6" stroke-width="1.5"/><rect x="7" y="5" width="26" height="7" fill="#1e57c2"/><rect x="11" y="17" width="18" height="2" fill="#1e57c2"/><rect x="11" y="22" width="14" height="2" fill="#8a99ad"/></svg>',
+  education:
+    '<svg class="tico" viewBox="0 0 40 40"><rect x="7" y="5" width="26" height="30" rx="2" fill="#fff" stroke="#1e6b52" stroke-width="1.5"/><rect x="7" y="5" width="26" height="7" fill="#217346"/><polygon points="20,15 28,19 20,23 12,19" fill="#217346"/></svg>',
   projects:
-    '<svg class="tico" viewBox="0 0 40 40"><path d="M4 12 L15 12 L18 8 L36 8 L36 32 L4 32 Z" fill="#ffd35c" stroke="#b98916"/></svg>',
+    '<svg class="tico" viewBox="0 0 40 40"><path d="M4 12 L15 12 L18 8 L36 8 L36 32 L4 32 Z" fill="#ffe17d" stroke="#a67911" stroke-width="1.5"/></svg>',
   volunteering:
-    '<svg class="tico" viewBox="0 0 40 40"><path d="M4 12 L15 12 L18 8 L36 8 L36 32 L4 32 Z" fill="#8fd3a8" stroke="#2d7a4d"/></svg>',
+    '<svg class="tico" viewBox="0 0 40 40"><path d="M4 12 L15 12 L18 8 L36 8 L36 32 L4 32 Z" fill="#a9e2be" stroke="#246940" stroke-width="1.5"/><circle cx="20" cy="22" r="4" fill="#246940"/></svg>',
   skills:
-    '<svg class="tico" viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="2" fill="#e8e4d8" stroke="#7a7665"/><rect x="10" y="10" width="20" height="5" fill="#2a63d1"/></svg>',
+    '<svg class="tico" viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="2" fill="#ece9e0" stroke="#6d695b" stroke-width="1.5"/><rect x="10" y="10" width="20" height="5" fill="#1e57c2"/></svg>',
   contact:
-    '<svg class="tico" viewBox="0 0 40 40"><rect x="5" y="9" width="30" height="22" rx="2" fill="#fff" stroke="#3c5e91"/><path d="M5 11 L20 22 L35 11" fill="none" stroke="#2a63d1" stroke-width="2"/></svg>',
+    '<svg class="tico" viewBox="0 0 40 40"><rect x="5" y="9" width="30" height="22" rx="2" fill="#fff" stroke="#2c4e80" stroke-width="1.5"/><path d="M5 11 L20 22 L35 11" fill="none" stroke="#1e57c2" stroke-width="2"/></svg>',
   recyclebin:
-    '<svg class="tico" viewBox="0 0 40 40"><rect x="11" y="12" width="18" height="20" rx="1" fill="#dfe6ee" stroke="#66778d"/></svg>'
+    '<svg class="tico" viewBox="0 0 40 40"><rect x="11" y="12" width="18" height="20" rx="1" fill="#dfe6ee" stroke="#5a6b80" stroke-width="1.5"/><rect x="8" y="9" width="24" height="4" rx="1" fill="#b9c5d6" stroke="#5a6b80" stroke-width="1.2"/></svg>'
 };
 
-/* ---------------- real project data ---------------- */
+// Populate Start Menu vector icons
+document.querySelectorAll(".sm-ico[data-ico]").forEach((slot) => {
+  const key = slot.getAttribute("data-ico");
+  if (glyphs[key]) slot.innerHTML = glyphs[key];
+});
+
+/* ---------------- project data ---------------- */
 const projects = {
   p1: {
     title: "Real-Time Stock Market & News Streaming Analytics",
     shortTitle: "Stock Streaming",
+    sub: "Kafka · PySpark · Cassandra",
     pipeline: "Finnhub WS/REST -> Kafka & Flume -> PySpark + TF-IDF RF -> Cassandra -> MongoDB",
-    desc: "End-to-end streaming pipeline ingesting live WebSocket market trades (AAPL, AMZN, BTCUSDT, MSFT) and REST news into Apache Kafka, detecting 5% price-change alerts in PySpark Structured Streaming, scoring news sentiment with a trained TF-IDF + Random Forest UDF, and storing raw/aggregated metrics across Cassandra and MongoDB.",
+    desc: "End-to-end streaming pipeline ingesting live WebSocket market trades (AAPL, AMZN, BTCUSDT, MSFT) and REST news into Apache Kafka, detecting 5% price-change alerts in PySpark Structured Streaming, scoring news sentiment with a trained TF-IDF + Random Forest UDF, and storing raw and aggregated metrics across Cassandra and MongoDB.",
     tags: ["Python", "Apache Kafka", "Apache Flume", "PySpark", "Cassandra", "MongoDB", "Scikit-learn"],
     url: "https://github.com/hassanelmahallawy/real-time-stock-market-streaming-analytics"
   },
   p2: {
     title: "SQL Server Medallion Data Warehouse",
     shortTitle: "SQL Data Warehouse",
+    sub: "SQL Server · T-SQL · ETL",
     pipeline: "Bronze (Raw) -> Silver (Cleansed) -> Gold (Analytics Star Schema)",
     desc: "Modern relational data warehouse built in Microsoft SQL Server implementing Medallion Architecture (Bronze, Silver, Gold layers), T-SQL ETL pipelines, schema normalization, validation scripts, and dimensional modeling.",
     tags: ["SQL Server", "T-SQL", "ETL", "Medallion Architecture", "Star Schema"],
@@ -39,6 +49,7 @@ const projects = {
   p3: {
     title: "Itinerary Planner — ML Travel Recommender",
     shortTitle: "Itinerary Planner",
+    sub: "XGBoost · Pandas · Gemini",
     pipeline: "JSON Plans + Places -> Feature Engineering -> XGBoost Multi-Label -> Gemini 2.0 Flash",
     desc: "Alexandria University graduation capstone covering 179 attractions across 5 Egyptian cities. Trained a MultiOutputClassifier(XGBClassifier) over MultiLabelBinarizer targets and paired candidate attractions with Gemini 2.0 Flash for day-by-day JSON itinerary sequencing.",
     tags: ["Python", "XGBoost", "Scikit-learn", "Pandas", "Gemini API"],
@@ -47,6 +58,7 @@ const projects = {
   p4: {
     title: "Smart Home & Fire Detection System (IoT)",
     shortTitle: "Smart Home IoT",
+    sub: "ESP32 C++ · Firebase · Flutter",
     pipeline: "ESP32 Sensors (Flame / LDR) -> Firebase Realtime DB -> Flutter Mobile App",
     desc: "Embedded-to-mobile IoT automation and fire safety system streaming real-time sensor telemetry from ESP32 C++ firmware to Firebase Realtime Database, actuating servo motors and syncing alerts with a Flutter app.",
     tags: ["C++ (ESP32)", "Firebase", "Dart", "Flutter", "IoT"],
@@ -54,85 +66,118 @@ const projects = {
   }
 };
 
-function projectListHtml() {
-  return `<div class="explorer-grid" id="proj-grid">
-    ${Object.entries(projects)
-      .map(
-        ([id, p]) => `
-      <div class="exp-item" data-proj="${id}">
-        <svg class="glyph" viewBox="0 0 40 40"><path d="M4 12 L15 12 L18 8 L36 8 L36 32 L4 32 Z" fill="#ffd35c" stroke="#b98916"/></svg>
-        <div class="lbl">${p.shortTitle}</div>
-      </div>`
-      )
-      .join("")}
-  </div>`;
-}
-
-function projectDetailHtml(id) {
+function renderProjectDetail(id) {
   const p = projects[id];
-  return `<div class="proj-detail">
-    <button type="button" class="back-link" onclick="showProjectList()">&larr; Back to Projects</button>
-    <h3>${p.title}</h3>
-    <div class="proj-pipeline">${p.pipeline}</div>
-    <p>${p.desc}</p>
-    <div class="proj-tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>
-    <a class="link-choice" href="${p.url}" target="_blank" rel="noopener noreferrer" style="max-width:210px;">
-      <span>Open Repository on GitHub &rarr;</span>
-    </a>
-  </div>`;
-}
-
-function showProjectList() {
-  const body = document.getElementById("projects-body");
-  if (body) {
-    body.innerHTML = projectListHtml();
-    attachProjectClicks();
-    const st = document.getElementById("projects-status");
-    if (st) st.textContent = "4 objects";
-  }
-}
-
-function attachProjectClicks() {
-  document.querySelectorAll("#proj-grid .exp-item").forEach((el) => {
-    el.addEventListener("click", () => {
-      const id = el.getAttribute("data-proj");
-      const body = document.getElementById("projects-body");
-      body.innerHTML = projectDetailHtml(id);
-      const st = document.getElementById("projects-status");
-      if (st) st.textContent = projects[id].shortTitle;
-    });
-  });
+  return `
+    <div class="proj-detail">
+      <h3>${p.title}</h3>
+      <div class="proj-pipeline">${p.pipeline}</div>
+      <p>${p.desc}</p>
+      <div class="proj-tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>
+      <a class="xp-btn" href="${p.url}" target="_blank" rel="noopener noreferrer">Open Repository on GitHub &rarr;</a>
+    </div>
+  `;
 }
 
 /* ---------------- window definitions ---------------- */
 const winDefs = {
   mycomputer: {
-    title: "My Computer",
+    title: "My Computer — Hassan Elmahallawy",
     icon: glyphs.mycomputer,
-    width: 500,
-    height: 320,
+    width: 760,
+    height: 490,
     content: `
-      <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div>
-      <div class="win-body">
-        <div class="explorer-grid">
-          <div class="exp-item" data-open="about">${glyphs.about.replace('class="tico"', 'class="glyph"')}<div class="lbl">AboutMe.txt</div></div>
-          <div class="exp-item" data-open="experience">${glyphs.experience.replace('class="tico"', 'class="glyph"')}<div class="lbl">Experience.doc</div></div>
-          <div class="exp-item" data-open="projects">${glyphs.projects.replace('class="tico"', 'class="glyph"')}<div class="lbl">Projects</div></div>
-          <div class="exp-item" data-open="volunteering">${glyphs.volunteering.replace('class="tico"', 'class="glyph"')}<div class="lbl">Volunteering</div></div>
-          <div class="exp-item" data-open="skills">${glyphs.skills.replace('class="tico"', 'class="glyph"')}<div class="lbl">Skills.sys</div></div>
-          <div class="exp-item" data-open="contact">${glyphs.contact.replace('class="tico"', 'class="glyph"')}<div class="lbl">Contact.exe</div></div>
+      <div class="address-bar">
+        <span class="address-lbl">Address</span>
+        <div class="address-path">C:\\Users\\Hassan\\Portfolio</div>
+      </div>
+      <div class="win-body flush">
+        <div class="xp-shell">
+          <aside class="xp-sidebar">
+            <div class="xp-panel">
+              <div class="xp-panel-head">Quick Navigation</div>
+              <div class="xp-panel-body">
+                <button type="button" class="xp-side-link" data-open="about">AboutMe.txt</button>
+                <button type="button" class="xp-side-link" data-open="experience">Experience.doc</button>
+                <button type="button" class="xp-side-link" data-open="education">Education.doc</button>
+                <button type="button" class="xp-side-link" data-open="projects">Projects (4)</button>
+                <button type="button" class="xp-side-link" data-open="volunteering">Volunteering (2)</button>
+                <button type="button" class="xp-side-link" data-open="skills">Skills.sys</button>
+                <button type="button" class="xp-side-link" data-open="contact">Contact.exe</button>
+              </div>
+            </div>
+            <div class="xp-panel">
+              <div class="xp-panel-head">System Details</div>
+              <div class="xp-panel-body">
+                <p><b>Hassan Elmahallawy</b></p>
+                <p>GTM Engineer @ iSkala</p>
+                <p>B.Sc. Computer &amp; Data Science</p>
+                <p>Alexandria, Egypt</p>
+              </div>
+            </div>
+            <div class="xp-panel">
+              <div class="xp-panel-head">External Links</div>
+              <div class="xp-panel-body">
+                <a class="xp-side-link" href="https://github.com/hassanelmahallawy" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a class="xp-side-link" href="https://www.linkedin.com/in/hassan-elmahallawy" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                <a class="xp-side-link" href="https://www.kaggle.com/hassanmo1" target="_blank" rel="noopener noreferrer">Kaggle ↗</a>
+              </div>
+            </div>
+          </aside>
+
+          <section class="xp-main">
+            <div class="hub-hero">
+              <h1>Hassan Elmahallawy — Software, Data &amp; GTM Engineer</h1>
+              <p>Computer &amp; Data Science graduate from Alexandria University, currently working as a <b>GTM Engineer at iSkala</b>. Open any file below to explore my work, education, projects, and volunteering.</p>
+            </div>
+
+            <div class="hub-group-title">Career &amp; Background</div>
+            <div class="hub-grid">
+              <button type="button" class="hub-item" data-open="about">
+                ${glyphs.about.replace('class="tico"', 'class="glyph"')}
+                <div><b>AboutMe.txt</b><small>Summary &amp; focus areas</small></div>
+              </button>
+              <button type="button" class="hub-item" data-open="experience">
+                ${glyphs.experience.replace('class="tico"', 'class="glyph"')}
+                <div><b>Experience.doc</b><small>iSkala, EVA pharma, HNDL</small></div>
+              </button>
+              <button type="button" class="hub-item" data-open="education">
+                ${glyphs.education.replace('class="tico"', 'class="glyph"')}
+                <div><b>Education.doc</b><small>Alexandria Univ. &amp; 4 certs</small></div>
+              </button>
+              <button type="button" class="hub-item" data-open="volunteering">
+                ${glyphs.volunteering.replace('class="tico"', 'class="glyph"')}
+                <div><b>Volunteering</b><small>JCC &amp; Bibliotheca Alexandrina</small></div>
+              </button>
+            </div>
+
+            <div class="hub-group-title">Engineering &amp; Contact</div>
+            <div class="hub-grid">
+              <button type="button" class="hub-item" data-open="projects">
+                ${glyphs.projects.replace('class="tico"', 'class="glyph"')}
+                <div><b>Projects</b><small>Streaming, SQL DW, ML, IoT</small></div>
+              </button>
+              <button type="button" class="hub-item" data-open="skills">
+                ${glyphs.skills.replace('class="tico"', 'class="glyph"')}
+                <div><b>Skills.sys</b><small>Databases, Big Data, Python</small></div>
+              </button>
+              <button type="button" class="hub-item" data-open="contact">
+                ${glyphs.contact.replace('class="tico"', 'class="glyph"')}
+                <div><b>Contact.exe</b><small>Email, GitHub, LinkedIn</small></div>
+              </button>
+            </div>
+          </section>
         </div>
       </div>
-      <div class="win-statusbar"><span>6 objects</span><span>Hassan Elmahallawy · elmahallawy.me</span></div>
+      <div class="win-statusbar"><span>7 portfolio files</span><span>Click any file or desktop icon to open</span></div>
     `
   },
   about: {
     title: "AboutMe.txt - Notepad",
     icon: glyphs.about,
-    width: 450,
-    height: 320,
+    width: 480,
+    height: 330,
     content: `
-      <div class="menubar"><span>File</span><span>Edit</span><span>Format</span><span>View</span></div>
       <div class="win-body">
         <div class="notepad-text">Hassan Mohamed Elmahallawy
 Software, Data & GTM Engineer
@@ -143,15 +188,11 @@ Education    : B.Sc. Computer & Data Science
 Location     : Alexandria, Egypt (willing to relocate)
 SQL Practice : 50+ LeetCode SQL problems
 
-What I build:
+Focus Areas:
 - End-to-end data pipelines (Kafka, PySpark, ETL/ELT)
 - Relational databases & warehouses (SQL Server, PostgreSQL)
 - Backend systems & Python workflow automation
-- GTM data enrichment & commercial operations tooling
-
-Tip: Open Experience.doc for my full timeline (including
-EVA pharma, Military Service, and iSkala), or Projects for
-live source code on GitHub.</div>
+- GTM data enrichment & commercial operations tooling</div>
       </div>
       <div class="win-statusbar"><span>Ln 1, Col 1</span><span>UTF-8</span></div>
     `
@@ -159,12 +200,11 @@ live source code on GitHub.</div>
   experience: {
     title: "Experience.doc - WordPad",
     icon: glyphs.experience,
-    width: 600,
-    height: 440,
+    width: 630,
+    height: 455,
     content: `
-      <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Insert</span><span>Format</span></div>
       <div class="doc-toolbar">
-        <span><b>Document:</b> Career &amp; Engineering Timeline</span>
+        <span><b>Document:</b> Career &amp; Service Timeline</span>
         <span>Chronological (Newest First)</span>
       </div>
       <div class="win-body">
@@ -239,33 +279,130 @@ live source code on GitHub.</div>
           </div>
 
           <div class="doc-footer-link">
-            <span>Looking for community leadership &amp; STEM work?</span>
-            <button type="button" class="xp-btn" data-open="volunteering">Open Volunteering &rarr;</button>
+            <span>Explore academic background or community leadership:</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="xp-btn" data-open="education">Education.doc &rarr;</button>
+              <button type="button" class="xp-btn" data-open="volunteering">Volunteering &rarr;</button>
+            </div>
           </div>
         </div>
       </div>
       <div class="win-statusbar"><span>5 timeline entries</span><span>Ready</span></div>
     `
   },
-  projects: {
-    title: "Projects",
-    icon: glyphs.projects,
-    width: 540,
-    height: 360,
+  education: {
+    title: "Education.doc - WordPad",
+    icon: glyphs.education,
+    width: 610,
+    height: 430,
     content: `
-      <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Favorites</span></div>
-      <div class="win-body" id="projects-body">${projectListHtml()}</div>
-      <div class="win-statusbar"><span id="projects-status">4 objects</span><span>Click any folder to inspect architecture</span></div>
+      <div class="doc-toolbar">
+        <span><b>Document:</b> Academic Degree &amp; Certifications</span>
+        <span>Alexandria University · Class of 2025</span>
+      </div>
+      <div class="win-body">
+        <div class="doc-page">
+          <div class="doc-header edu">
+            <h2>Education &amp; Certifications</h2>
+            <p>University degree, graduation capstone, relevant coursework, and technical credentials</p>
+          </div>
+
+          <div class="exp-entry edu">
+            <div class="exp-head">
+              <div><span class="exp-role">B.Sc. in Computer and Data Science</span> · <span class="exp-org edu">Alexandria University</span></div>
+              <span class="exp-date">Sep 2021 – Jul 2025</span>
+            </div>
+            <div class="exp-sub">Alexandria, Egypt · Bachelor's Degree</div>
+            <ul>
+              <li><b>Graduation Project:</b> <i>Itinerary Planner</i> — Intelligent travel recommendation system using multi-label ML (XGBoost) and LLM route sequencing on real-world tourism datasets.</li>
+              <li><b>Relevant Coursework:</b> Database Systems, Data Structures &amp; Algorithms, Big Data Engineering (Samsung Innovation Campus), Machine Learning.</li>
+            </ul>
+          </div>
+
+          <div class="hub-group-title" style="color:#195936;border-bottom-color:#badbc7;">Certifications &amp; Specialized Programs</div>
+          <div class="cert-grid">
+            <div class="cert-card">
+              <b>Big Data Engineering</b>
+              <span>Samsung Innovation Campus</span>
+            </div>
+            <div class="cert-card">
+              <b>Data Engineering Program</b>
+              <span>Digital Egypt Pioneers Initiative (DEPI)</span>
+            </div>
+            <div class="cert-card">
+              <b>Data Analysis Professional Nanodegree</b>
+              <span>Udacity</span>
+            </div>
+            <div class="cert-card">
+              <b>Database Fundamentals</b>
+              <span>MaharaTech</span>
+            </div>
+          </div>
+
+          <div class="doc-footer-link">
+            <span>Inspect the graduation capstone source code:</span>
+            <button type="button" class="xp-btn" data-open="projects">Open Projects &rarr;</button>
+          </div>
+        </div>
+      </div>
+      <div class="win-statusbar"><span>1 degree · 4 certifications</span><span>Verified</span></div>
+    `
+  },
+  projects: {
+    title: "Projects — Explorer",
+    icon: glyphs.projects,
+    width: 670,
+    height: 410,
+    content: `
+      <div class="address-bar">
+        <span class="address-lbl">Address</span>
+        <div class="address-path" id="proj-address">C:\\Users\\Hassan\\Portfolio\\Projects\\Stock Streaming</div>
+      </div>
+      <div class="win-body flush">
+        <div class="split-explorer">
+          <div class="split-list" id="proj-list">
+            ${Object.entries(projects)
+              .map(
+                ([id, p], idx) => `
+              <button type="button" class="split-item ${idx === 0 ? "active" : ""}" data-proj="${id}">
+                ${glyphs.projects}
+                <div><b>${p.shortTitle}</b><small>${p.sub}</small></div>
+              </button>`
+              )
+              .join("")}
+          </div>
+          <div class="split-detail" id="proj-detail">
+            ${renderProjectDetail("p1")}
+          </div>
+        </div>
+      </div>
+      <div class="win-statusbar"><span id="projects-status">4 engineering repositories</span><span>Select a project on the left</span></div>
     `,
-    afterOpen: attachProjectClicks
+    afterOpen: (winEl) => {
+      const items = winEl.querySelectorAll(".split-item");
+      const detail = winEl.querySelector("#proj-detail");
+      const addr = winEl.querySelector("#proj-address");
+      items.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-proj");
+          items.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          detail.innerHTML = renderProjectDetail(id);
+          if (addr) addr.textContent = `C:\\Users\\Hassan\\Portfolio\\Projects\\${projects[id].shortTitle}`;
+        });
+      });
+    }
   },
   volunteering: {
     title: "Volunteering",
     icon: glyphs.volunteering,
-    width: 540,
+    width: 560,
     height: 360,
     content: `
-      <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div>
+      <div class="address-bar">
+        <span class="address-lbl">Address</span>
+        <div class="address-path">C:\\Users\\Hassan\\Portfolio\\Volunteering</div>
+      </div>
       <div class="win-body">
         <div class="vol-grid">
           <div class="vol-card">
@@ -299,32 +436,74 @@ live source code on GitHub.</div>
   skills: {
     title: "Skills.sys Properties",
     icon: glyphs.skills,
-    width: 500,
-    height: 390,
+    width: 520,
+    height: 375,
     content: `
       <div class="win-body gray" style="padding:12px 12px 0;">
         <div class="tabs" role="tablist">
-          <div class="tab active" data-tab="stack" role="tab">Core Stack</div>
-          <div class="tab" data-tab="data" role="tab">Data &amp; Tools</div>
-          <div class="tab" data-tab="certs" role="tab">Education &amp; Certs</div>
+          <div class="tab active" data-tab="stack" role="tab">Databases &amp; SQL</div>
+          <div class="tab" data-tab="data" role="tab">Big Data &amp; ML</div>
+          <div class="tab" data-tab="tools" role="tab">Languages &amp; OS</div>
         </div>
         <div class="tab-panel">
           <div class="tab-pane active" data-pane="stack">
             <fieldset class="prop-group">
-              <legend>Databases &amp; Query Optimization</legend>
+              <legend>Databases &amp; Warehousing</legend>
               <div class="chip-row">
                 <span class="chip">Microsoft SQL Server</span>
                 <span class="chip">PostgreSQL</span>
                 <span class="chip">MySQL</span>
                 <span class="chip">Apache Cassandra</span>
                 <span class="chip">MongoDB</span>
-                <span class="chip">Window Functions</span>
-                <span class="chip">Indexing &amp; Execution Plans</span>
+                <span class="chip">Data Warehousing</span>
+                <span class="chip">SSIS</span>
+              </div>
+            </fieldset>
+            <fieldset class="prop-group">
+              <legend>SQL &amp; Query Optimization</legend>
+              <div class="chip-row">
+                <span class="chip">Joins &amp; Window Functions</span>
+                <span class="chip">Indexing</span>
+                <span class="chip">Execution Plans</span>
+                <span class="chip">Normalization</span>
                 <span class="chip">Star / Snowflake Schema</span>
               </div>
             </fieldset>
             <fieldset class="prop-group">
-              <legend>Languages &amp; Backend</legend>
+              <legend>SQL Practice</legend>
+              <p>Completed <b>50+ SQL problems</b> on LeetCode covering query optimization, joins, and aggregations.</p>
+            </fieldset>
+          </div>
+
+          <div class="tab-pane" data-pane="data">
+            <fieldset class="prop-group">
+              <legend>Big Data &amp; Streaming Pipelines</legend>
+              <div class="chip-row">
+                <span class="chip">Apache Kafka</span>
+                <span class="chip">Apache Spark (PySpark)</span>
+                <span class="chip">Apache Flume</span>
+                <span class="chip">Apache NiFi</span>
+                <span class="chip">Hadoop</span>
+                <span class="chip">ETL / ELT Pipelines</span>
+              </div>
+            </fieldset>
+            <fieldset class="prop-group">
+              <legend>Analytics &amp; Machine Learning</legend>
+              <div class="chip-row">
+                <span class="chip">Pandas</span>
+                <span class="chip">NumPy</span>
+                <span class="chip">Scikit-learn</span>
+                <span class="chip">XGBoost</span>
+                <span class="chip">Matplotlib</span>
+                <span class="chip">Power BI</span>
+                <span class="chip">Gemini API</span>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="tab-pane" data-pane="tools">
+            <fieldset class="prop-group">
+              <legend>Programming Languages</legend>
               <div class="chip-row">
                 <span class="chip">Python</span>
                 <span class="chip">SQL (T-SQL)</span>
@@ -334,60 +513,18 @@ live source code on GitHub.</div>
               </div>
             </fieldset>
             <fieldset class="prop-group">
-              <legend>Problem Solving</legend>
-              <p>Completed <b>50+ SQL problems</b> on LeetCode covering query optimization, joins, and aggregations.</p>
-            </fieldset>
-          </div>
-
-          <div class="tab-pane" data-pane="data">
-            <fieldset class="prop-group">
-              <legend>Big Data &amp; Streaming</legend>
+              <legend>Infrastructure &amp; Environments</legend>
               <div class="chip-row">
-                <span class="chip">Apache Kafka</span>
-                <span class="chip">Apache Spark (PySpark)</span>
-                <span class="chip">Apache Flume</span>
-                <span class="chip">Apache NiFi</span>
-                <span class="chip">Hadoop</span>
-                <span class="chip">ETL / ELT Pipelines</span>
-                <span class="chip">SSIS</span>
-                <span class="chip">Data Warehousing</span>
-              </div>
-            </fieldset>
-            <fieldset class="prop-group">
-              <legend>Analytics, ML &amp; Environments</legend>
-              <div class="chip-row">
-                <span class="chip">Pandas</span>
-                <span class="chip">NumPy</span>
-                <span class="chip">Scikit-learn</span>
-                <span class="chip">XGBoost</span>
-                <span class="chip">Matplotlib</span>
-                <span class="chip">Power BI</span>
                 <span class="chip">Docker</span>
                 <span class="chip">Git</span>
                 <span class="chip">Linux (Ubuntu)</span>
+                <span class="chip">Windows</span>
               </div>
-            </fieldset>
-          </div>
-
-          <div class="tab-pane" data-pane="certs">
-            <fieldset class="prop-group">
-              <legend>Education</legend>
-              <p><b>B.Sc. in Computer and Data Science</b> — Alexandria University (Sep 2021 – Jul 2025)</p>
-              <p>Graduation Project: <i>Itinerary Planner</i> — ML travel recommendation on real-world tourism datasets.</p>
-            </fieldset>
-            <fieldset class="prop-group">
-              <legend>Certifications &amp; Programs</legend>
-              <ul>
-                <li>Big Data Engineering — <b>Samsung Innovation Campus</b></li>
-                <li>Data Engineering Program — <b>Digital Egypt Pioneers Initiative (DEPI)</b></li>
-                <li>Data Analysis Professional Nanodegree — <b>Udacity</b></li>
-                <li>Database Fundamentals — <b>MaharaTech</b></li>
-              </ul>
             </fieldset>
           </div>
         </div>
       </div>
-      <div class="win-statusbar"><span>System: Hassan Elmahallawy (2025 B.Sc. Edition)</span><span>Active</span></div>
+      <div class="win-statusbar"><span>System: Hassan Elmahallawy</span><span>Technical Stack</span></div>
     `,
     afterOpen: (winEl) => {
       const tabs = winEl.querySelectorAll(".tab");
@@ -407,8 +544,8 @@ live source code on GitHub.</div>
   contact: {
     title: "Contact Setup Wizard",
     icon: glyphs.contact,
-    width: 450,
-    height: 360,
+    width: 455,
+    height: 350,
     content: `
       <div class="wizard">
         <div class="wizard-header">
@@ -416,31 +553,29 @@ live source code on GitHub.</div>
             <h2>Get In Touch</h2>
             <p>Connect with Hassan Elmahallawy · Alexandria, Egypt</p>
           </div>
-          <div style="font-size:24px;">✉️</div>
+          <div style="width:28px;height:28px;">${glyphs.contact.replace('class="tico"', 'style="width:28px;height:28px;"')}</div>
         </div>
         <div class="wizard-body">
           <a class="link-choice" href="mailto:hassan.elmahallawy@gmail.com">
-            <span>📧 &nbsp; Email: hassan.elmahallawy@gmail.com</span>
-            <small>Mailto &rarr;</small>
+            <span class="lbl-left"><span class="link-badge">@</span><span>hassan.elmahallawy@gmail.com</span></span>
+            <small>Email &rarr;</small>
           </a>
           <a class="link-choice" href="https://github.com/hassanelmahallawy" target="_blank" rel="noopener noreferrer">
-            <span>🐙 &nbsp; GitHub: github.com/hassanelmahallawy</span>
+            <span class="lbl-left"><span class="link-badge">GH</span><span>github.com/hassanelmahallawy</span></span>
             <small>Open &rarr;</small>
           </a>
           <a class="link-choice" href="https://www.linkedin.com/in/hassan-elmahallawy" target="_blank" rel="noopener noreferrer">
-            <span>💼 &nbsp; LinkedIn: in/hassan-elmahallawy</span>
+            <span class="lbl-left"><span class="link-badge">in</span><span>linkedin.com/in/hassan-elmahallawy</span></span>
             <small>Open &rarr;</small>
           </a>
           <a class="link-choice" href="https://www.kaggle.com/hassanmo1" target="_blank" rel="noopener noreferrer">
-            <span>📊 &nbsp; Kaggle: kaggle.com/hassanmo1</span>
+            <span class="lbl-left"><span class="link-badge">K</span><span>kaggle.com/hassanmo1</span></span>
             <small>Open &rarr;</small>
           </a>
         </div>
         <div class="wizard-footer">
           <button type="button" class="xp-btn" id="copy-email-btn">Copy Email</button>
-          <div>
-            <button type="button" class="xp-btn" onclick="closeTopWindow()">Close</button>
-          </div>
+          <button type="button" class="xp-btn" onclick="closeTopWindow()">Close</button>
         </div>
       </div>
     `,
@@ -471,12 +606,12 @@ live source code on GitHub.</div>
     title: "Recycle Bin",
     icon: glyphs.recyclebin,
     width: 380,
-    height: 200,
+    height: 195,
     content: `
       <div class="win-body" style="display:flex;align-items:center;justify-content:center;text-align:center;color:#666;font-size:12px;">
         <div>
           This folder is empty.<br/>
-          <span style="font-size:10.5px;color:#888;">(No rejected career paths or bloated AI slop found.)</span>
+          <span style="font-size:10.5px;color:#888;">(No rejected career paths or filler templates.)</span>
         </div>
       </div>
       <div class="win-statusbar"><span>0 objects</span><span>Clean</span></div>
@@ -502,13 +637,22 @@ function openWindow(id) {
   el.style.width = def.width + "px";
   el.style.height = def.height + "px";
 
-  const maxLeft = Math.max(8, window.innerWidth - def.width - 16);
-  const maxTop = Math.max(8, window.innerHeight - def.height - 48);
-  const left = Math.min(maxLeft, 110 + (winOffset % 5) * 28);
-  const top = Math.min(maxTop, 28 + (winOffset % 5) * 26);
+  // Center the initial My Computer hub cleanly, cascade additional windows neatly
+  let left;
+  let top;
+  if (id === "mycomputer" && Object.keys(openWins).length === 0 && window.innerWidth > 720) {
+    left = Math.max(120, Math.round((window.innerWidth - def.width) / 2) + 30);
+    top = Math.max(24, Math.round((window.innerHeight - 34 - def.height) / 2));
+  } else {
+    const maxLeft = Math.max(8, window.innerWidth - def.width - 16);
+    const maxTop = Math.max(8, window.innerHeight - def.height - 48);
+    left = Math.min(maxLeft, 130 + (winOffset % 5) * 28);
+    top = Math.min(maxTop, 28 + (winOffset % 5) * 26);
+    winOffset++;
+  }
+
   el.style.left = left + "px";
   el.style.top = top + "px";
-  winOffset++;
   el.style.zIndex = ++zTop;
 
   el.innerHTML = `
@@ -673,7 +817,6 @@ document.querySelectorAll(".desktop-icon").forEach((icon) => {
     document.querySelectorAll(".desktop-icon").forEach((i) => i.classList.remove("selected"));
     icon.classList.add("selected");
     openWindow(icon.getAttribute("data-open"));
-    document.getElementById("helper").classList.remove("show");
   };
   icon.addEventListener("click", activate);
   icon.addEventListener("keydown", (e) => {
@@ -684,7 +827,19 @@ document.querySelectorAll(".desktop-icon").forEach((icon) => {
   });
 });
 
-/* ---------------- start menu & helper ---------------- */
+/* ---------------- quick launch & start menu ---------------- */
+document.getElementById("show-desktop-btn").addEventListener("click", () => {
+  const anyVisible = Object.values(openWins).some((w) => !w.minimized);
+  Object.keys(openWins).forEach((id) => {
+    if (anyVisible) minimizeWindow(id);
+    else focusWindow(id);
+  });
+});
+
+document.querySelectorAll(".ql-btn[data-quick]").forEach((btn) => {
+  btn.addEventListener("click", () => openWindow(btn.getAttribute("data-quick")));
+});
+
 const startBtn = document.getElementById("start-btn");
 const startMenu = document.getElementById("start-menu");
 
@@ -706,7 +861,6 @@ startMenu.querySelectorAll(".sm-item[data-open]").forEach((item) => {
     openWindow(item.getAttribute("data-open"));
     startMenu.classList.remove("open");
     startBtn.setAttribute("aria-expanded", "false");
-    document.getElementById("helper").classList.remove("show");
   });
 });
 
@@ -716,12 +870,8 @@ document.getElementById("logoff-btn").addEventListener("click", () => {
   openWindow("contact");
 });
 
-document.getElementById("helper-close").addEventListener("click", () => {
-  document.getElementById("helper").classList.remove("show");
-});
-
 document.getElementById("desktop").addEventListener("click", (e) => {
-  if (e.target.id === "desktop") {
+  if (e.target.id === "desktop" || e.target.classList.contains("wallpaper-svg")) {
     document.querySelectorAll(".desktop-icon").forEach((i) => i.classList.remove("selected"));
   }
 });
@@ -739,12 +889,7 @@ function tick() {
 tick();
 setInterval(tick, 10000);
 
-/* open AboutMe + Experience on desktop so the portfolio opens with immediate context */
+/* Open a single organized portfolio hub on startup (zero overlapping clutter) */
 setTimeout(() => {
-  if (window.innerWidth > 720) {
-    openWindow("about");
-    openWindow("experience");
-  } else {
-    openWindow("experience");
-  }
-}, 250);
+  openWindow("mycomputer");
+}, 180);
